@@ -1,0 +1,31 @@
+version: "3.8"
+
+# Example: Integrate the MCP Windows Host Bridge with an application in Docker.
+#
+# The MCP server runs on the Windows HOST (not in a container).
+# The container connects via host.docker.internal.
+#
+# To use:
+#   1. Start the Windows MCP server:
+#        python windows_mcp_server.py
+#   2. Start your application container (e.g., AstrBot):
+#        docker compose up -d
+#   3. Configure your application to use MCP by mounting mcp_client_config.json.
+
+services:
+  app:
+    # Replace with your actual application image.
+    # Requires: MCP client support (stdio, SSE, or Streamable HTTP).
+    image: your-app-image:latest
+    container_name: your-app
+    restart: always
+    ports:
+      - "8080:8080"
+    volumes:
+      # Mount MCP client configuration into your app
+      - ./mcp_client_config.json:/app/config/mcp_server.json:ro
+      # Mount Docker socket if your app needs it
+      # - /var/run/docker.sock:/var/run/docker.sock
+    extra_hosts:
+      # Required for the container to reach the Windows host
+      - "host.docker.internal:host-gateway"

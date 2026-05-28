@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "windows_host": {
+      "url": "http://host.docker.internal:8919/sse",
+      "transport": "sse",
+      "timeout": 30,
+      "sse_read_timeout": 300
+    }
+  }
+}
